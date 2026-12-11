@@ -1,0 +1,15 @@
+@model IEnumerable<StudentMvcLab.Models.Enrollment>
+<h2>Enrollments</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">New Enrollment</a>
+<table class="table table-bordered">
+    <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var e in Model)
+    {
+        <tr>
+            <td>@e.Id</td><td>@e.Student?.Name</td><td>@e.Course?.Title</td>
+            <td><a asp-action="Delete" asp-route-id="@e.Id" class="btn btn-sm btn-danger">Delete</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

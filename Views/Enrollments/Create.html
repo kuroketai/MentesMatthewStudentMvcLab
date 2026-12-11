@@ -1,0 +1,8 @@
+@model StudentMvcLab.Models.Enrollment
+<h2>Enroll Student</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3"><label class="form-label">Student</label><select asp-for="StudentId" asp-items="ViewBag.StudentId" class="form-select"></select></div>
+    <div class="mb-3"><label class="form-label">Course</label><select asp-for="CourseId" asp-items="ViewBag.CourseId" class="form-select"></select></div>
+    <button type="submit" class="btn btn-primary">Enroll</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
